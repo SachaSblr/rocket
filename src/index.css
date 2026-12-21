@@ -421,7 +421,30 @@ main:not(.IDLE):not(.FINALE) .horizon {
   z-index: 4;
 }
 .digit {
-  animation: digit 1s both;
+  color: #f7fcff;
+  -webkit-text-stroke: 2px #bceaff;
+  filter: drop-shadow(0 0 12px #64caff) drop-shadow(0 0 42px #277bff);
+  animation: digit 1s both, digit-glint .42s .08s ease-out both;
+}
+.digit::before,
+.digit::after {
+  content: attr(data-value);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px #64dfff;
+  opacity: 0;
+  pointer-events: none;
+}
+.digit::before { animation: digit-ring .72s ease-out both; }
+.digit::after { animation: digit-ring .72s .13s ease-out both; -webkit-text-stroke-color: #ffdf9b; }
+@keyframes digit-glint {
+  0% { filter: brightness(4) drop-shadow(0 0 65px white); }
+  100% { filter: brightness(1) drop-shadow(0 0 12px #64caff) drop-shadow(0 0 42px #277bff); }
+}
+@keyframes digit-ring {
+  0% { opacity: .85; transform: scale(.72); }
+  100% { opacity: 0; transform: scale(1.7); }
 }
 .FLIGHT .ship {
   transform: scale(0.61);

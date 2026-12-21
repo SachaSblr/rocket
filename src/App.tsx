@@ -205,7 +205,7 @@ export default function App() {
         </div>
       )}
       {count && value > 0 && (
-        <div className="digit" key={value}>
+        <div className="digit" key={value} data-value={value}>
           {value}
         </div>
       )}

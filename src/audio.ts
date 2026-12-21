@@ -53,6 +53,16 @@ export function play(
   src.stop(t + length);
   src.onended = () => g.disconnect();
 }
+export function countdownWord(value: number) {
+  if (!master || value < 1 || value > 5 || typeof speechSynthesis === "undefined") return;
+  const words = ["", "Один", "Два", "Три", "Четыре", "Пять"];
+  const utterance = new SpeechSynthesisUtterance(words[value]);
+  utterance.lang = "ru-RU";
+  utterance.rate = 0.78;
+  utterance.pitch = 0.72;
+  utterance.volume = 1;
+  speechSynthesis.speak(utterance);
+}
 export function hit(heavy = false) {
   play(heavy ? 95 : 190, 36, 0.66, 0.69, "triangle");
   play(heavy ? 550 : 2850, 150, 0.37, 0.62, "noise");

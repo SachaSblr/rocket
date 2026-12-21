@@ -14,17 +14,25 @@ export default function Orbit() {
         "station",
         "planet",
         "comet",
-      ].map((type, i) => (
+        "moon",
+        "rock",
+        "satellite",
+        "planet",
+        "comet",
+        "rock",
+      ].map((type, i) => {
+        const k = i % 11;
+        return (
         <svg
           viewBox="0 0 2000 2000"
           key={i}
           className={type}
           style={
             {
-              left: `${[2, 68, 19, 74, 8, 25, 73, 84, 5, 71, 4][i]}%`,
-              width: `${[27, 21, 16, 15, 12, 6, 9, 6, 30, 24, 16][i]}vmin`,
-              animationDelay: `${[0, 0.75, 1.65, 2.35, 3.17, 3.3, 3.5, 3.68, 4.55, 6.4, 8.5][i]}s`,
-              animationDuration: `${[4.1, 2.7, 1.45, 3.8, 2, 2.4, 1.9, 2.5, 3.4, 3.3, 1.2][i]}s`,
+              left: `${[2, 68, 19, 74, 8, 25, 73, 84, 5, 71, 4][k]}%`,
+              width: `${[27, 21, 16, 15, 12, 6, 9, 6, 30, 24, 16][k] * (i > 10 ? 0.62 : 1)}vmin`,
+              animationDelay: `${i > 10 ? 1 + (i - 11) * 0.58 : [0, 0.75, 1.65, 2.35, 3.17, 3.3, 3.5, 3.68, 4.55, 6.4, 8.5][k]}s`,
+              animationDuration: `${[4.1, 2.7, 1.45, 3.8, 2, 2.4, 1.9, 2.5, 3.4, 3.3, 1.2][k]}s`, 
             } as CSSProperties
           }
         >
@@ -143,7 +151,8 @@ export default function Orbit() {
             </g>
           )}
         </svg>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { chime, hit, play } from "./audio";
+import { chime, countdownWord, hit, play } from "./audio";
 import { glow, random, scenery } from "./space";
 export const stages = [
   "IDLE",
@@ -196,7 +196,10 @@ export function run(
       if (stage === "COUNTDOWN") {
         flash(value ? "#7ccaff" : "#ffbd74", value ? 0.2 : 0.7);
         shake(6 - value);
-        if (value) play(750, 750, 0.29, 0.49);
+        if (value) {
+          countdownWord(value);
+          play(750, 750, 0.29, 0.49);
+        }
         else {
           wave(w / 2, h * 0.82);
           play(72, 27, 6, 0.74, "triangle", 0, 1);
